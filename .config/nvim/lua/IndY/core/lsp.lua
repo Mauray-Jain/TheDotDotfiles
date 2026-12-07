@@ -73,6 +73,7 @@ local servers = {
 	"clangd",
 	"cssls",
 	-- "denols",
+	"elixirls",
 	"gopls",
 	-- "hls",
 	-- "html",
@@ -81,7 +82,7 @@ local servers = {
 	"ocamllsp",
 	"rust_analyzer",
 	"pyright",
-	"tailwindcss",
+	-- "tailwindcss",
 	"ts_ls",
 	"zls",
 }
@@ -93,6 +94,8 @@ for _, server in pairs(servers) do
 	elseif server == "ccls" then
 		local ccls_opts = require("IndY.core.lsp-server.ccls")
 		opts.init_options = ccls_opts
+	elseif server == "elixirls" then
+		opts.cmd = { "/home/mauray/.lsp/elixir/language_server.sh" }
 	elseif server == "jsonls" then
 		local json_opts = require("IndY.core.lsp-server.jsonls")
 		opts = vim.tbl_deep_extend("force", json_opts, opts)
