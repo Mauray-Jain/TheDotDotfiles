@@ -22,27 +22,6 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
 	end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-	group = settingsGroup,
-	callback = function()
-		vim.bo.commentstring = "// %s"
-	end,
-	pattern = {"c", "cpp"},
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-	group = settingsGroup,
-	pattern = "norg",
-	callback = function()
-		vim.keymap.set(
-			{"i", "n"},
-			[[<LocalLeader>nlg]],
-			"<Plug>(neorg.looking-glass.magnify-code-block)",
-			{ buffer = true }
-		)
-	end,
-})
-
 -- vim.api.nvim_create_autocmd("BufWritePost", {
 -- 	group = settingsGroup,
 -- 	desc = "Autocommand that updates, installs and removes plugins whenever you save the plugins.lua file",

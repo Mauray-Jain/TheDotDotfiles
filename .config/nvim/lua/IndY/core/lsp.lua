@@ -65,7 +65,6 @@ local opts = {
 	on_attach = on_attach,
 	capabilities = capabilities
 }
--- local opts_copy = vim.deepcopy(opts)
 
 local servers = {
 	-- "arduino_language_server",
@@ -88,31 +87,32 @@ local servers = {
 }
 
 for _, server in pairs(servers) do
+	local server_opts = vim.deepcopy(opts)
 	if server == "lua_ls" then
 		local luals_opts = require("IndY.core.lsp-server.lua_ls")
-		opts = vim.tbl_deep_extend("force", luals_opts, opts)
+		server_opts = vim.tbl_deep_extend("force", luals_opts, server_opts)
 	elseif server == "ccls" then
 		local ccls_opts = require("IndY.core.lsp-server.ccls")
-		opts.init_options = ccls_opts
+		server_opts.init_options = ccls_opts
 	elseif server == "elixirls" then
-		opts.cmd = { "/home/mauray/.lsp/elixir/language_server.sh" }
+		server_opts.cmd = { "/home/mauray/.lsp/elixir/language_server.sh" }
 	elseif server == "jsonls" then
 		local json_opts = require("IndY.core.lsp-server.jsonls")
-		opts = vim.tbl_deep_extend("force", json_opts, opts)
+		server_opts = vim.tbl_deep_extend("force", json_opts, server_opts)
 	elseif server == "ts_ls" then
-		opts.init_options = {lint = true}
-		-- opts.root_dir = lspconfig.util.root_pattern("package.json")
+		server_opts.init_options = {lint = true}
+		-- opts_copy.root_dir = lspconfig.util.root_pattern("package.json")
 	-- elseif server == "denols" then
-	-- 	opts.init_options = {lint = true}
-	-- 	opts.root_dir = lspconfig.util.root_pattern("deno.json", "deno.jsonc")
+	-- 	opts_copy.init_options = {lint = true}
+	-- 	opts_copy.root_dir = lspconfig.util.root_pattern("deno.json", "deno.jsonc")
 	elseif server == "html" then
 		local capability = vim.lsp.protocol.make_client_capabilities()
 		capability.textDocument.completion.completionItem.snippetSupport = true
-		opts.capabilities = capability
+		server_opts.capabilities = capability
 	elseif server == "pyright" then
 		vim.env.PYENV_VERSION = vim.fn.system('pyenv version'):match('(%S+)%s+%(.-%)')
 	-- elseif server == "tailwindcss" then
-	-- 	opts.root_dir = lspconfig.util.root_pattern("tailwind.config.js")
+	-- 	opts_copy.root_dir = lspconfig.util.root_pattern("tailwind.config.js")
 	-- else
 	-- 	opts = opts_copy
 		-- local path = string.format("IndY.core.lsp.lsp-server.%s", server)
@@ -124,7 +124,7 @@ for _, server in pairs(servers) do
 	end
 
 	vim.lsp.enable(server)
-	vim.lsp.config(server, opts)
+	vim.lsp.config(server, server_opts)
 end
 
 -- Vim Diagnostics Setup

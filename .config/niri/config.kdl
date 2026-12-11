@@ -166,6 +166,12 @@ binds {
     XF86AudioMute allow-when-locked=true {
         spawn "dms" "ipc" "call" "audio" "mute";
     }
+	XF86AudioPlay allow-when-locked=true {
+		spawn "dms" "ipc" "call" "mpris" "playPause";
+	}
+	XF86AudioPause allow-when-locked=true {
+		spawn "dms" "ipc" "call" "mpris" "playPause";
+	}
 
     // Brightness Controls
     XF86MonBrightnessUp allow-when-locked=true {
@@ -398,7 +404,7 @@ binds {
 
 	// Mod+S { spawn "sh" "-c" "slurp | grim -g - - | tee ~/Pictures/Screenshots/\"Screenshot From $(date +'%F %H-%M-%S')\".png | wl-copy"; }
 	// Print { spawn "sh" "-c" "grim - | tee ~/Pictures/Screenshots/$(date +%s).png | wl-copy"; }
-	// Mod+Print { spawn "sh" "-c" "wf-recorder -g $(slurp) --file=~/Videos/Screencasts/$(date).mp4"; }
+	Mod+Print { spawn "sh" "-c" "wf-recorder -g $(slurp) --file=~/Videos/Screencasts/$(date).mp4"; }
 	// Alt+Print { screenshot-window; }
 
 	// Applications such as remote-desktop clients and software KVM switches may
