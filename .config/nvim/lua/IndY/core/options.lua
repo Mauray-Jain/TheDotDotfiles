@@ -62,16 +62,8 @@ vim.opt.list = true
 -- vim.opt.listchars:append("space:⋅")
 -- vim.opt.listchars:append("eol:↴")
 
-vim.opt.formatoptions = vim.opt.formatoptions
-	- "a"
-	+ "t"
-	+ "c"
-	+ "q"
-	+ "/"
-	+ "r"
-	+ "n"
-	+ "j"
-	- "2"
+vim.opt.formatoptions:remove({ "a", "2" })
+vim.opt.formatoptions:append({ "t", "c", "q", "/", "r", "n", "j" })
 
 vim.opt.fillchars = {
 	eob = " ",
