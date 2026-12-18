@@ -33,8 +33,8 @@ vim.opt.rtp:prepend(lazypath)
 local plugins = {
 	{ -- Language Server Protocol
 		"neovim/nvim-lspconfig",
-		-- lazy = false,
-		event = { "BufReadPre", "BufNewFile" },
+		lazy = false,
+		-- event = { "BufReadPre", "BufNewFile" },
 		-- config = function (_)
 		-- 	require("IndY.plugin-configs.lsp")
 		-- end

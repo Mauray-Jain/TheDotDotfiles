@@ -84,7 +84,7 @@ ls.add_snippets(nil, {
 		-- Smart require
 		snip("require", fmt([[local {} = require "{}"]], {
 			func(function (import_name)
-				local parts = vim.split(import_name[1][1], ".")
+				local parts = vim.split(import_name[1][1], ".", { plain = true })
 				return parts[#parts] or ""
 				end, {1}), -- 1 here stands for insert node
 			insert(1)

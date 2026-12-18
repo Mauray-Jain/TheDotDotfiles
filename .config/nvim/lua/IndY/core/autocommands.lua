@@ -6,7 +6,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight on yank",
 	pattern = "*",
 	callback = function()
-		vim.highlight.on_yank({
+		vim.hl.hl_op({
 			higroup = "Incsearch",
 			timeout = 150,
 			on_visual = true,

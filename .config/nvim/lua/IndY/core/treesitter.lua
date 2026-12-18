@@ -25,7 +25,7 @@ vim.api.nvim_create_autocmd('FileType', {
 		if not vim.tbl_contains(installable, lang) then
 			return
 		end
-		if not try_attach(buf, ft) then
+		if not try_attach(buf, lang) then
 			require("nvim-treesitter").install(lang):await(function()
 				try_attach(buf, lang)
 			end)

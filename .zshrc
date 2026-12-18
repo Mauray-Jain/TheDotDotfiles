@@ -1,8 +1,3 @@
-# Auto updater
-if [ "$(last --since -7days | wc -l)" -le 4 ]; then
-	$HOME/utility-scripts/auto-update-sys.sh
-fi
-
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -10,12 +5,17 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# Auto updater
+# if [ "$(last --since -7days | wc -l)" -le 4 ]; then
+# 	$HOME/utility-scripts/auto-update-sys.sh
+# fi
+
 export EDITOR='nvim'
 # export LIBGL_ALWAYS_SOFTWARE=1 # Only for WSL (couldn't figure out how to run glxgears without this)
 # export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MANPAGER="nvim +Man!"
 export _JAVA_AWT_WM_NONREPARENTING=1 # ghidra stuff
-export PATH="$HOME/flutter/bin:$PATH"
+# export PATH="$HOME/flutter/bin:$PATH"
 
 # Basic settings
 HISTFILE=~/.zsh_history
@@ -46,12 +46,7 @@ alias mirrors-syu="curl -s \"https://archlinux.org/mirrorlist/?country=IN&protoc
 alias ...="cd ../.."
 alias ....="cd ../../.."
 alias opro="~/utility-scripts/opro.sh"
-alias rofi-calc="rofi -show calc -modi calc -no-show-match -no-sort"
-
-# ZSH Syntax Highlighting (installed via pacman)
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-# ZSH Auto Suggestions (installed via pacman)
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# alias rofi-calc="rofi -show calc -modi calc -no-show-match -no-sort"
 
 # FZF auto-completion and keybindings
 if command -v fzf &> /dev/null; then
@@ -77,13 +72,18 @@ export PYENV_ROOT="$HOME/.pyenv"
 eval "$(pyenv init - zsh)"
 
 # Hyperledger fabric
-export FABRIC_SAMPLES_ROOT="$HOME/repo/fabric-samples"
-export FABRIC_CFG_PATH="$FABRIC_SAMPLES_ROOT/config"
-[[ -d $FABRIC_SAMPLES_ROOT/bin ]] && export PATH="$FABRIC_SAMPLES_ROOT/bin:$PATH"
+# export FABRIC_SAMPLES_ROOT="$HOME/repo/fabric-samples"
+# export FABRIC_CFG_PATH="$FABRIC_SAMPLES_ROOT/config"
+# [[ -d $FABRIC_SAMPLES_ROOT/bin ]] && export PATH="$FABRIC_SAMPLES_ROOT/bin:$PATH"
 
 source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 # Pi-Bolt
-export PATH="$HOME/.local/bin:$PATH"
-alias contexter="node /home/mauray/repo/contexter/packages/cli/dist/contexter.mjs"
+# export PATH="$HOME/.local/bin:$PATH"
+# alias contexter="node /home/mauray/repo/contexter/packages/cli/dist/contexter.mjs"
+
+# ZSH Auto Suggestions (installed via pacman)
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# ZSH Syntax Highlighting (installed via pacman)
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

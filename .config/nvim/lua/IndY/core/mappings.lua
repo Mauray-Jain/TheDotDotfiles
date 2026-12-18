@@ -1,13 +1,13 @@
 -- My key bindings
 -- Remove Spacebar mapping so that I can make it the leader key
 vim.keymap.set({"n", "v"}, "<Space>", "<Nop>")
-vim.g.mapleader = " "
+-- vim.g.mapleader = " "
 local opts = { silent = true }
 
 -- Editing Config file anytime needed
 vim.keymap.set("n", "<Leader>ev", "<Cmd>edit $MYVIMRC<CR>", opts)
 -- Source the config file after edit
-vim.keymap.set("n", "<Leader>sv", "<Cmd>source $MYVIMRC<CR>", opts)
+-- vim.keymap.set("n", "<Leader>sv", "<Cmd>source $MYVIMRC<CR>", opts)
 -- Execute the functions which do not take any parameters
 -- vim.keymap.set("n", "<Leader>sf", function (   _,_ )
 -- 	local bufnr = vim.api.nvim_get_current_buf(  )
@@ -46,8 +46,9 @@ vim.keymap.set("i", "<A-j>", [[<Esc><Cmd>m .+1<CR>==gi]])
 vim.keymap.set("i", "<A-k>", [[<Esc><Cmd>m .-2<CR>==gi]])
 
 -- Pasting on top of selected text without saving the selected text
-vim.keymap.set("v", "p", [["_dP]], opts)
-vim.keymap.del("s", "p", opts)
+vim.keymap.set("x", "p", "P", opts)
+-- vim.keymap.set("v", "p", [["_dP]], opts)
+-- vim.keymap.del("s", "p", opts)
 
 -- Remove highlighting after searching
 vim.keymap.set("n", "<Leader><Leader>", "<Cmd>noh<CR>", opts)
@@ -59,29 +60,29 @@ vim.keymap.set("n", "<Leader>ps", "<Cmd>Lazy sync<CR>", opts)
 vim.keymap.set("n", "<Leader>n", "<Cmd>lua MiniFiles.open()<CR>", opts)
 
 -- Nvim-DAP Keybindings [<Leader>d - debugger]
-vim.keymap.set('n', '<Leader>dc', function() require('dap').continue() end)
-vim.keymap.set('n', '<Leader>dsv', function() require('dap').step_over() end)
-vim.keymap.set('n', '<Leader>dsi', function() require('dap').step_into() end)
-vim.keymap.set('n', '<Leader>dso', function() require('dap').step_out() end)
-vim.keymap.set('n', '<Leader>db', function() require('dap').toggle_breakpoint() end)
-vim.keymap.set('n', '<Leader>dB', function() require('dap').set_breakpoint() end)
-vim.keymap.set('n', '<Leader>dlp', function() require('dap').set_breakpoint(nil, nil, vim.fn.input('Log point message: ')) end)
-vim.keymap.set('n', '<Leader>dr', function() require('dap').repl.open() end)
-vim.keymap.set('n', '<Leader>dl', function() require('dap').run_last() end)
-vim.keymap.set({'n', 'v'}, '<Leader>dK', function()
-	require('dap.ui.widgets').hover()
-end)
-vim.keymap.set({'n', 'v'}, '<Leader>dp', function()
-	require('dap.ui.widgets').preview()
-end)
-vim.keymap.set('n', '<Leader>df', function()
-	local widgets = require('dap.ui.widgets')
-	widgets.centered_float(widgets.frames)
-end)
-vim.keymap.set('n', '<Leader>ds', function()
-	local widgets = require('dap.ui.widgets')
-	widgets.centered_float(widgets.scopes)
-end)
+-- vim.keymap.set('n', '<Leader>dc', function() require('dap').continue() end)
+-- vim.keymap.set('n', '<Leader>dsv', function() require('dap').step_over() end)
+-- vim.keymap.set('n', '<Leader>dsi', function() require('dap').step_into() end)
+-- vim.keymap.set('n', '<Leader>dso', function() require('dap').step_out() end)
+-- vim.keymap.set('n', '<Leader>db', function() require('dap').toggle_breakpoint() end)
+-- vim.keymap.set('n', '<Leader>dB', function() require('dap').set_breakpoint() end)
+-- vim.keymap.set('n', '<Leader>dlp', function() require('dap').set_breakpoint(nil, nil, vim.fn.input('Log point message: ')) end)
+-- vim.keymap.set('n', '<Leader>dr', function() require('dap').repl.open() end)
+-- vim.keymap.set('n', '<Leader>dl', function() require('dap').run_last() end)
+-- vim.keymap.set({'n', 'v'}, '<Leader>dK', function()
+-- 	require('dap.ui.widgets').hover()
+-- end)
+-- vim.keymap.set({'n', 'v'}, '<Leader>dp', function()
+-- 	require('dap.ui.widgets').preview()
+-- end)
+-- vim.keymap.set('n', '<Leader>df', function()
+-- 	local widgets = require('dap.ui.widgets')
+-- 	widgets.centered_float(widgets.frames)
+-- end)
+-- vim.keymap.set('n', '<Leader>ds', function()
+-- 	local widgets = require('dap.ui.widgets')
+-- 	widgets.centered_float(widgets.scopes)
+-- end)
 
 -- Fzf-lua Keybindings [<Leader>f - find]
 vim.keymap.set("n", "<Leader>ff", "<Cmd>FzfLua files<CR>", opts)

@@ -72,30 +72,19 @@ end
 
 --{{{Git component
 
-local function is_git_repo()
-	local current_file = vim.api.nvim_buf_get_name(0)
-	local current_dir
-	-- If the buffer is not associated with a file, return nil
-	if current_file == "" then
-		current_dir = vim.fn.getcwd()
-	else
-		-- Extract the directory from the current file's path
-		current_dir = vim.fn.fnamemodify(current_file, ":h")
-	end
-	-- Find the Git root directory from the current file's path
-	local _ = vim.fn.systemlist("git -C " .. vim.fn.escape(current_dir, " ") .. " rev-parse --show-toplevel")[1]
-	if vim.v.shell_error ~= 0 then
-		return false -- Not git repo
-	end
-	return true
-end
+-- Look up the branch once when entering a buffer, not on every redraw
+vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained" }, {
+	group = vim.api.nvim_create_augroup("StatuslineGit", { clear = true }),
+	callback = function()
+		local dir = vim.fn.expand("%:p:h")
+		local out = vim.fn.systemlist({ "git", "-C", dir, "branch", "--show-current" })
+		vim.b.git_branch = vim.v.shell_error == 0 and out[1] or ""
+	end,
+})
 
 local function git_content()
-	if not is_git_repo() then
-		return ""
-	end
-	local branch = vim.fn.systemlist("git rev-parse --abbrev-ref HEAD")[1]
-	if vim.v.shell_error ~= 0 then
+	local branch = vim.b.git_branch
+	if not branch or branch == "" then
 		return ""
 	end
 	return string.format("|%%#Stl_mode_orange#  %s%%*", branch)
