@@ -13,7 +13,6 @@ checksec
 chicken
 chromium
 clang
-cliphist
 cmake
 cups
 cups-pdf
@@ -106,7 +105,6 @@ patchelf
 pcmanfm
 perl-image-exiftool
 pipewire-pulse
-polkit-gnome
 pyenv
 pyright
 python-pip

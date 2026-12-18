@@ -1,4 +1,5 @@
 claude-desktop
+dux-qt-runtime-bin
 floorp-bin
 mime-tui
 yay
