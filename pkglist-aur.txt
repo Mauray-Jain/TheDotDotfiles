@@ -1,0 +1,5 @@
+claude-desktop
+floorp-bin
+mime-tui
+yay
+zsh-theme-powerlevel10k-git
