@@ -1,0 +1,8 @@
+[user]
+	name = Mauray-Jain
+	email = maurayjain@gmail.com
+[core]
+	longpaths = true
+	autocrlf = false
+[url "ssh://git@github.com/"]
+    insteadOf = https://github.com/
